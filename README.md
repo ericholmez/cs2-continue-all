@@ -2,7 +2,22 @@
 
 Continue All is a Cities: Skylines II mod that adds a **CONTINUE ALL** button immediately to the left of **CONTINUE** on supported English error dialogs. The new button clears the errors currently queued. **CONTINUE** dismisses one dialog at a time. New errors can still appear, and the game logs remain available for troubleshooting.
 
-Version 1.0.0 was tested with Cities: Skylines II 1.6.4f1. The mod has no mod dependencies.
+## Compatibility
+
+- **v1.0.1:** Verified with Cities: Skylines II 1.7.0f1 (Park Adventures update).
+- **v1.0.0:** Tested with Cities: Skylines II 1.6.4f1.
+
+Supports the English game UI. No mod dependencies.
+
+[Download on Paradox Mods](https://mods.paradoxplaza.com/mods/170296/Windows)
+
+## Changelog
+
+### v1.0.1
+
+- Verified compatibility with CS2 1.7.0f1.
+- Recompiled against updated game assemblies.
+- No functional changes required.
 
 ## Build from source on Windows
 
