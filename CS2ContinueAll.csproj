@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <Version>1.1.1</Version>
+    <Version>1.2.0</Version>
     <Description>Add separate CONTINUE ALL buttons for queued errors and signature building unlock screens in Cities: Skylines II.</Description>
     <CS2ManagedDir Condition="'$(CS2ManagedDir)' == ''">$(CSII_MANAGEDPATH)</CS2ManagedDir>
     <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>

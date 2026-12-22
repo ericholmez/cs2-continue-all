@@ -11,18 +11,19 @@ Continue All adds a **CONTINUE ALL** button to two types of Cities: Skylines II 
 
 Each button clears only its own queue. If another signature building unlocks later, its screen appears as usual. Building requirements, milestone screens, park level-ups and game logs are unchanged.
 
-## Downloads
+## Download v1.2.0
 
-- [Pre-release v1.1.1 on GitHub](https://github.com/ericholmez/cs2-continue-all/releases/tag/v1.1.1) includes both buttons. In-game verification is pending.
-- [Stable v1.0.1 on Paradox Mods](https://mods.paradoxplaza.com/mods/170296/Windows) includes the error button only.
+Subscribe on [Paradox Mods](https://mods.paradoxplaza.com/mods/170296/Windows) or [download the Windows ZIP from GitHub](https://github.com/ericholmez/cs2-continue-all/releases/download/v1.2.0/ContinueAll-v1.2.0-Windows.zip). Use one installation at a time.
+
+To see the signature building button, keep **Show Unlock Popups** enabled in the game's interface settings.
 
 ## Manual installation on Windows
 
 1. Close the game and disable the Paradox copy of Continue All in your active playset.
 2. If you installed the v1.1.0 pre-release, remove its two DLLs from the manual install folder first.
-3. Extract the v1.1.1 ZIP into `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods`. You should have one file at `Mods\CS2ContinueAll\CS2ContinueAll.dll`.
+3. Extract the v1.2.0 ZIP into `%USERPROFILE%\AppData\LocalLow\Colossal Order\Cities Skylines II\Mods`. Replace the previous manual DLL if prompted. You should have one file at `Mods\CS2ContinueAll\CS2ContinueAll.dll`.
 
-To return to the stable version, remove the manual copy and re-enable Continue All in your playset.
+To switch to Paradox Mods, remove the manual copy and re-enable Continue All in your playset.
 
 ## Compatibility
 
@@ -30,10 +31,11 @@ Built for Cities: Skylines II 1.7.0f1 on Windows. The error button requires the 
 
 ## Changelog
 
-### v1.1.1 (pre-release)
+### v1.2.0
 
 - Added a dedicated **CONTINUE ALL** button beside **OK** on signature building unlock screens.
-- Removed automatic dismissal from the v1.1.0 pre-release. The normal **OK** button still dismisses a single screen.
+- **OK** dismisses one screen. **CONTINUE ALL** clears the current batch. Future unlocks still appear.
+- The existing error button works independently.
 
 ### v1.0.1
 
