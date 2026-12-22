@@ -1,8 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <Version>1.1.0</Version>
-    <Description>Dismiss queued Cities: Skylines II errors with one click and automatically skip signature building unlock pop-ups.</Description>
+    <Version>1.1.1</Version>
+    <Description>Add separate CONTINUE ALL buttons for queued errors and signature building unlock screens in Cities: Skylines II.</Description>
     <CS2ManagedDir Condition="'$(CS2ManagedDir)' == ''">$(CSII_MANAGEDPATH)</CS2ManagedDir>
     <DisableImplicitFrameworkReferences>true</DisableImplicitFrameworkReferences>
   </PropertyGroup>
@@ -18,11 +18,6 @@
     <Reference Include="cohtml.Net" HintPath="$(CS2ManagedDir)\cohtml.Net.dll" Private="false" />
     <Reference Include="UnityEngine.CoreModule" HintPath="$(CS2ManagedDir)\UnityEngine.CoreModule.dll" Private="false" />
     <EmbeddedResource Include="ContinueAll.js" LogicalName="ContinueAll.js" />
+    <EmbeddedResource Include="SignatureButton.js" LogicalName="SignatureButton.js" />
   </ItemGroup>
-  <Target Name="ProcessGameSystems" AfterTargets="Build">
-    <Error Condition="!Exists('$(CSII_MODPOSTPROCESSORPATH)') Or !Exists('$(CSII_UNITYMODPROJECTPATH)')"
-           Text="Install the Cities: Skylines II modding toolchain and reopen your terminal." />
-    <Copy SourceFiles="@(IntermediateAssembly)" DestinationFolder="$(TargetDir)" />
-    <Exec WorkingDirectory="$(TargetDir)" Command="&quot;$(CSII_MODPOSTPROCESSORPATH)&quot; PostProcess &quot;$(TargetPath)&quot; -u &quot;$(CSII_UNITYMODPROJECTPATH)&quot; @(ReferencePath->'-r &quot;%(Identity)&quot;', ' ') -p Windows" />
-  </Target>
 </Project>
