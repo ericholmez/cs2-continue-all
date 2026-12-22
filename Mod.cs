@@ -3,10 +3,12 @@ using System.IO;
 using System.Reflection;
 using System.Threading.Tasks;
 using cohtml.Net;
+using Colossal.Core;
 using Game;
 using Game.Modding;
 using Game.SceneFlow;
 using Game.UI;
+using Game.UI.InGame;
 using UnityEngine;
 
 namespace CS2ContinueAll
@@ -20,7 +22,8 @@ namespace CS2ContinueAll
         private const BindingFlags Members = BindingFlags.Public | BindingFlags.NonPublic;
 
         private GameManager manager;
-        private Func<bool> updater;
+        private SkipSignaturePopupsSystem signaturePopups;
+        private Guid updater;
         private View view;
         private BoundEventHandle dismissHandler;
         private string script;
@@ -39,8 +42,12 @@ namespace CS2ContinueAll
             }
 
             manager = GameManager.instance;
-            updater = UpdateButton;
-            manager.RegisterUpdater(updater);
+            updater = MainThreadDispatcher.RegisterUpdater(UpdateButton);
+
+            updateSystem.UpdateBefore<SkipSignaturePopupsSystem, SignatureBuildingUISystem>(
+                SystemUpdatePhase.UIUpdate);
+            signaturePopups = updateSystem.World.GetExistingSystemManaged<SkipSignaturePopupsSystem>();
+            signaturePopups.Enabled = true;
         }
 
         private bool UpdateButton()
@@ -129,11 +136,13 @@ namespace CS2ContinueAll
 
         public void OnDispose()
         {
+            if (signaturePopups != null && signaturePopups.World != null && signaturePopups.World.IsCreated)
+                signaturePopups.Enabled = false;
+
             if (manager == null)
                 return;
 
-            if (updater != null)
-                manager.UnregisterUpdater(updater);
+            MainThreadDispatcher.UnregisterUpdater(updater);
             if (view != null && ReferenceEquals(view, manager.userInterface?.view?.View))
             {
                 view.ExecuteScript(RemoveButton);
